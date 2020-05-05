@@ -1,0 +1,2 @@
+# Wlan Tools
+set_prop(wcnss_service, vendor_wlan_prop)

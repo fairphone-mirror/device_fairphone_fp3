@@ -3,3 +3,6 @@ type vendor_info_camera_prop, property_type;
 
 # for wcnss_service
 type vendor_wlan_prop, property_type;
+
+# vendor-info.battery
+type vendor_info_battery_prop, property_type;

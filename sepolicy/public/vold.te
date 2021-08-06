@@ -1,0 +1,2 @@
+# Tuxera exFAT
+allowxperm vold vold_device:blk_file ioctl {HDIO_GETGEO BLKRRPART};

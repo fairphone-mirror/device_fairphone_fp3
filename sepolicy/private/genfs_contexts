@@ -1,0 +1,2 @@
+# Tuxera exFAT labeled with the 'exfat' label since it will be used in the same context.
+genfscon texfat / u:object_r:exfat:s0

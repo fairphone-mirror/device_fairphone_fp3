@@ -1,0 +1,2 @@
+# Tuxera exFAT
+/system/bin/exfatck	--	u:object_r:fsck_exec:s0

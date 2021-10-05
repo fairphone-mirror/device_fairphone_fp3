@@ -277,6 +277,7 @@ include device/qcom/sepolicy/SEPolicy.mk
 BOARD_VENDOR_SEPOLICY_DIRS += $(FP_PATH)/sepolicy/vendor
 #TODO: clean up elan policies
 BOARD_VENDOR_SEPOLICY_DIRS += $(FP_PATH)/elan_lib/fingerprint/sepolicy
+BOARD_VENDOR_SEPOLICY_DIRS += $(FP_PATH)/sepolicy/vendor/automation_setup
 
 
 # Seccomp

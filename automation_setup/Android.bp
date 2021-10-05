@@ -1,0 +1,6 @@
+cc_prebuilt_binary {
+    name: "automation_setup",
+
+    srcs: ["automation_setup.sh"],
+    init_rc: ["automation_setup.rc"],
+}

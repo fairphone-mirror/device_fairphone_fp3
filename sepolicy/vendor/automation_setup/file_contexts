@@ -1,2 +1,3 @@
-/system/bin/automation_setup    u:object_r:automation_setup_exec:s0
-/data/userdata_automation(/.*)? u:object_r:userdata_automation_file:s0
+/system/bin/automation_setup        u:object_r:automation_setup_exec:s0
+/system/bin/automation_adb_setup    u:object_r:automation_setup_exec:s0
+/data/userdata_automation(/.*)?     u:object_r:userdata_automation_file:s0

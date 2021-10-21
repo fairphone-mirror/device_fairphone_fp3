@@ -4,3 +4,9 @@ cc_prebuilt_binary {
     srcs: ["automation_setup.sh"],
     init_rc: ["automation_setup.rc"],
 }
+
+cc_prebuilt_binary {
+    name: "automation_adb_setup",
+
+    srcs: ["automation_adb_setup.sh"],
+}

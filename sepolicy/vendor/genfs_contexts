@@ -1,0 +1,8 @@
+# proc/lcm_vendor
+genfscon proc /lcm_vendor u:object_r:lcm_vendor:s0
+
+# proc/android_touch/vendor
+genfscon proc /android_touch/vendor u:object_r:touch_vendor:s0
+
+# proc/memory_vendor
+genfscon proc /memory_vendor u:object_r:memory_vendor:s0

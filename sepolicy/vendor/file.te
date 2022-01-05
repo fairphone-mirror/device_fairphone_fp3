@@ -1,0 +1,8 @@
+# proc/lcm_vendor
+type lcm_vendor, fs_type, proc_type;
+
+# proc/android_touch/vendor
+type touch_vendor, fs_type, proc_type;
+
+# proc/memory_vendor
+type memory_vendor, fs_type, proc_type;

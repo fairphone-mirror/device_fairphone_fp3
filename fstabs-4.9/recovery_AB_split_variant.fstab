@@ -26,7 +26,7 @@
 # IF ADVISED OF THE POSSIBILITY OF SUCH DAMAGE.
 
 #  A/B, split(with vendor.img) recovery.fstab variant.
-#device         mount point      fstype        [device2] [length=]
+#<src>                                     <mnt_point>     <type>  <mnt_flags and options>                                         <fs_mgr_flags>
 
 /dev/block/bootdevice/by-name/system       /               ext4    ro,barrier=1                                                    wait,slotselect,avb
 /dev/block/bootdevice/by-name/vendor       /               ext4    ro,barrier=1                                                    wait,slotselect,avb

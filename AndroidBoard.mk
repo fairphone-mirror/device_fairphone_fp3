@@ -5,11 +5,11 @@ LOCAL_PATH := $(call my-dir)
 #----------------------------------------------------------------------
 ifneq (,$(filter userdebug eng,$(TARGET_BUILD_VARIANT)))
 ifeq ($(KERNEL_DEFCONFIG),)
-	KERNEL_DEFCONFIG := msm8953_defconfig
+    KERNEL_DEFCONFIG := msm8953_defconfig
 endif
 else
 ifeq ($(KERNEL_DEFCONFIG),)
-	KERNEL_DEFCONFIG := msm8953-perf_defconfig
+    KERNEL_DEFCONFIG := msm8953-perf_defconfig
 endif
 endif
 

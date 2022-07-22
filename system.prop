@@ -194,7 +194,3 @@ persist.debug.wfd.enable=1
 persist.debug.coresight.config=stm-events
 #property to enable VDS WFD solution
 persist.hwc.enable_vds=1
-
-#AOSP user preference selection for calls/data/sms
-persist.vendor.radio.aosp_usr_pref_sel=true
-# End.

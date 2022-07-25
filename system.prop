@@ -112,6 +112,9 @@ media.aac_51_output_enabled=true
 mm.enable.smoothstreaming=true
 mmp.enable.3g2=true
 
+# Prefer HW codec over SW for thumbnail
+media.stagefright.thumbnail.prefer_hw_codecs=true
+
 #system props for the MM modules
 media.msm8956hw=0
 

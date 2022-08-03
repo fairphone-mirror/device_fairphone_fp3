@@ -1,0 +1,2 @@
+# Allow adjusting legacy value set in Android 9.
+set_prop(vendor_init, bluetooth_enablenewavrcp_prop)

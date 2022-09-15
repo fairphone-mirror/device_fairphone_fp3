@@ -3,4 +3,4 @@
 
 $(call inherit-product, device/fairphone/fp3-common/device.mk)
 
-$(call enforce-product-packages-exist,)
+$(call enforce-product-packages-exist,product_manifest.xml)

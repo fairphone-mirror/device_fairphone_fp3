@@ -325,7 +325,6 @@ USE_SENSOR_MULTI_HAL := true
 
 # Treble
 BOARD_SYSTEMSDK_VERSIONS := 28
-BOARD_VNDK_VERSION := current
 
 
 # WiFi

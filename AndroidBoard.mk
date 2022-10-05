@@ -202,8 +202,4 @@ endif
 #----------------------------------------------------------------------
 # extra images
 #----------------------------------------------------------------------
-ifeq (, $(wildcard vendor/qcom/build/tasks/generate_extra_images.mk))
-    include device/qcom/common/generate_extra_images.mk
-else
-    include vendor/qcom/build/tasks/generate_extra_images.mk
-endif
+include $(FP_PATH)/generate_extra_images.mk

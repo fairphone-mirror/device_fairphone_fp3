@@ -1,5 +1,0 @@
-sh_binary {
-    name: "check_dynamic_partitions",
-    src: "check_dynamic_partitions",
-    product_specific: true,
-}

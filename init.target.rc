@@ -115,11 +115,6 @@ service qfp-daemon /system/vendor/bin/qfp-daemon
    user system
    group system drmrpc
 
-service qrngd /system/bin/qrngd -f
-   class main
-   user root
-   group root
-
 service qrngp /system/bin/qrngp -f
    class main
    user root
@@ -134,11 +129,6 @@ service vendor.qseecomd /vendor/bin/qseecomd
    class core
    user root
    group root
-
-#service aostlmd /system/bin/aostlmd
-#   class late_start
-#   user system
-#   group system net_raw
 
 service thermal-engine /system/vendor/bin/thermal-engine
    class main

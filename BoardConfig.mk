@@ -272,6 +272,13 @@ BOARD_VENDOR_KERNEL_MODULES := \
 
 BOARD_VENDOR_KERNEL_MODULES += $(KERNEL_MODULES_OUT)/pronto_wlan.ko
 
+# Texfat kernel module
+ifeq ($(TARGET_BUILD_VARIANT), userdebug)
+BOARD_VENDOR_KERNEL_MODULES += $(texfat_userdebug_dir)/texfat.ko
+else ifeq ($(TARGET_BUILD_VARIANT), user)
+BOARD_VENDOR_KERNEL_MODULES += $(texfat_user_dir)/texfat.ko
+endif
+
 
 # NFC
 BOARD_NFC_CHIPSET := pn553

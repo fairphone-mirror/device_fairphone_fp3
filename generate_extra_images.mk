@@ -241,14 +241,6 @@ kernelclean:
 	$(hide) if [ -f "$(PRODUCT_OUT)/kernel" ]; then  rm $(PRODUCT_OUT)/kernel; fi
 	@echo "kernel cleanup done"
 
-# Set correct dependency for kernel modules
-ifneq ($(BOARD_VENDOR_KERNEL_MODULES),)
-$(BOARD_VENDOR_KERNEL_MODULES): $(INSTALLED_BOOTIMAGE_TARGET)
-endif
-ifneq ($(BOARD_RECOVERY_KERNEL_MODULES),)
-$(BOARD_RECOVERY_KERNEL_MODULES): $(INSTALLED_BOOTIMAGE_TARGET)
-endif
-
 define board-vendorkernel-ota
   $(call pretty,"Processing following kernel modules for vendor: $(BOARD_VENDOR_KERNEL_MODULES)")
   $(if $(BOARD_VENDOR_KERNEL_MODULES), \

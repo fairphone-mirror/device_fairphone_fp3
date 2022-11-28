@@ -28,16 +28,17 @@
 #
 
 HERE=/vendor/bin
-source $HERE/init.qcom.debug-sdm660.sh
-source $HERE/init.qcom.debug-sdm710.sh
-source $HERE/init.qti.debug-msmnile.sh
-source $HERE/init.qti.debug-talos.sh
-source $HERE/init.qti.debug-kona.sh
-source $HERE/init.qti.debug-lito.sh
-source $HERE/init.qti.debug-trinket.sh
-source $HERE/init.qti.debug-atoll.sh
-source $HERE/init.qti.debug-lagoon.sh
-source $HERE/init.qti.debug-bengal.sh
+# Drop files not relevant for msm8953 and soc_id 349
+# source $HERE/init.qcom.debug-sdm660.sh
+# source $HERE/init.qcom.debug-sdm710.sh
+# source $HERE/init.qti.debug-msmnile.sh
+# source $HERE/init.qti.debug-talos.sh
+# source $HERE/init.qti.debug-kona.sh
+# source $HERE/init.qti.debug-lito.sh
+# source $HERE/init.qti.debug-trinket.sh
+# source $HERE/init.qti.debug-atoll.sh
+# source $HERE/init.qti.debug-lagoon.sh
+# source $HERE/init.qti.debug-bengal.sh
 
 enable_tracing_events()
 {

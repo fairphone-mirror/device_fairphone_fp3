@@ -215,13 +215,6 @@ endif
 
 ###################################################################################################
 
-.PHONY: aboot
-ifeq ($(USESECIMAGETOOL), true)
-aboot: $(TARGET_SIGNED_BOOTLOADER) gensecimage_install
-else
-aboot: $(INSTALLED_BOOTLOADER_MODULE)
-endif
-
 .PHONY: kernel
 kernel: $(INSTALLED_BOOTIMAGE_TARGET) $(INSTALLED_DTBOIMAGE_TARGET)
 

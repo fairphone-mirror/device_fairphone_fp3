@@ -1,0 +1,2 @@
+# Make battery information readable in all domains, including untrusted apps.
+get_prop(domain, vendor_info_battery_prop)

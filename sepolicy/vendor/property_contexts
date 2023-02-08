@@ -5,4 +5,5 @@ persist.camera.                   u:object_r:vendor_info_camera_prop:s0
 persist.vendor.wlan.              u:object_r:vendor_wlan_prop:s0
 
 # battery info
+ro.hardware.battery_design_capacity u:object_r:vendor_info_battery_prop:s0
 ro.hardware.battery_info          u:object_r:vendor_info_battery_prop:s0

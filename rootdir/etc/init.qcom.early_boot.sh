@@ -546,6 +546,9 @@ if [ -f /sys/class/kgsl/kgsl-3d0/gpu_available_frequencies ]; then
     setprop vendor.gpu.available_frequencies "$gpu_freq"
 fi
 
+batdesigncapacity=`cat /sys/class/power_supply/bms/charge_full_design`
+setprop ro.hardware.battery_design_capacity "$batdesigncapacity"
+
 batinfo=`cat /sys/class/power_supply/bms/resistance_id`
 if [ "$batinfo" -ge 9000 ] && [ "$batinfo" -le 11000 ]; then
     setprop ro.hardware.battery_info "F3AC - 3060mAh"

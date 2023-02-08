@@ -1,4 +1,4 @@
-#! /vendor/bin/sh
+#!/vendor/bin/sh
 
 # Copyright (c) 2012-2013,2016,2018-2020 The Linux Foundation. All rights reserved.
 #
@@ -50,38 +50,38 @@ if [ -f /sys/class/drm/card0-DSI-1/modes ]; then
     echo "detect" > /sys/class/drm/card0-DSI-1/status
     mode_file=/sys/class/drm/card0-DSI-1/modes
     while read line; do
-        fb_width=${line%%x*};
+        fb_width="${line%%x*}";
         break;
     done < $mode_file
 elif [ -f /sys/class/graphics/fb0/virtual_size ]; then
     res=`cat /sys/class/graphics/fb0/virtual_size` 2> /dev/null
-    fb_width=${res%,*}
+    fb_width="${res%,*}"
 fi
 
 log -t BOOT -p i "MSM target '$1', SoC '$soc_hwplatform', HwID '$soc_hwid', SoC ver '$soc_hwver'"
 
 #For drm based display driver
 vbfile=/sys/module/drm/parameters/vblankoffdelay
-if [ -w $vbfile ]; then
-    echo -1 >  $vbfile
+if [ -w "$vbfile" ]; then
+    echo -1 >  "$vbfile"
 else
     log -t DRM_BOOT -p w "file: '$vbfile' or perms doesn't exist"
 fi
 
 function set_density_by_fb() {
     #put default density based on width
-    if [ -z $fb_width ]; then
+    if [ -z "$fb_width" ]; then
         setprop vendor.display.lcd_density 320
     else
-        if [ $fb_width -ge 1600 ]; then
+        if [ "$fb_width" -ge 1600 ]; then
            setprop vendor.display.lcd_density 640
-        elif [ $fb_width -ge 1440 ]; then
+        elif [ "$fb_width" -ge 1440 ]; then
            setprop vendor.display.lcd_density 560
-        elif [ $fb_width -ge 1080 ]; then
+        elif [ "$fb_width" -ge 1080 ]; then
            setprop vendor.display.lcd_density 480
-        elif [ $fb_width -ge 720 ]; then
+        elif [ "$fb_width" -ge 720 ]; then
            setprop vendor.display.lcd_density 320 #for 720X1280 resolution
-        elif [ $fb_width -ge 480 ]; then
+        elif [ "$fb_width" -ge 480 ]; then
             setprop vendor.display.lcd_density 240 #for 480X854 QRD resolution
         else
             setprop vendor.display.lcd_density 160
@@ -117,7 +117,7 @@ case "$target" in
              365|366)
                  sku_ver=`cat /sys/devices/platform/soc/aa00000.qcom,vidc1/sku_version` 2> /dev/null
                  setprop vendor.media.target.version 1
-                 if [ $sku_ver -eq 1 ]; then
+                 if [ "$sku_ver" -eq 1 ]; then
                      setprop vendor.media.target.version 2
                  fi
                  ;;
@@ -259,7 +259,7 @@ case "$target" in
                 setprop vendor.fastrpc.disable.adsprpcd_sensorspd.daemon 1
 
                 setprop vendor.opengles.version 196610
-                if [ $soc_hwid = 354 ]
+                if [ "$soc_hwid" = 354 ]
                 then
                     setprop vendor.media.target.version 1
                     log -t BOOT -p i "SDM429 early_boot prop set for: HwID '$soc_hwid'"
@@ -295,7 +295,7 @@ case "$target" in
     "sdm845")
         case "$soc_hwplatform" in
             *)
-                if [ $fb_width -le 1600 ]; then
+                if [ "$fb_width" -le 1600 ]; then
                     setprop vendor.display.lcd_density 560
                 else
                     setprop vendor.display.lcd_density 640
@@ -306,7 +306,7 @@ case "$target" in
     "msmnile")
         case "$soc_hwplatform" in
             *)
-                if [ $fb_width -le 1600 ]; then
+                if [ "$fb_width" -le 1600 ]; then
                     setprop vendor.display.lcd_density 560
                 else
                     setprop vendor.display.lcd_density 640
@@ -318,7 +318,7 @@ case "$target" in
         case "$soc_hwplatform" in
             *)
                 setprop vendor.media.target_variant "_kona"
-                if [ $fb_width -le 1600 ]; then
+                if [ "$fb_width" -le 1600 ]; then
                     setprop vendor.display.lcd_density 560
                 else
                     setprop vendor.display.lcd_density 640
@@ -330,14 +330,14 @@ case "$target" in
         case "$soc_hwid" in
             400|440)
                 sku_ver=`cat /sys/devices/platform/soc/aa00000.qcom,vidc1/sku_version` 2> /dev/null
-                if [ $sku_ver -eq 1 ]; then
+                if [ "$sku_ver" -eq 1 ]; then
                     setprop vendor.media.target.version 1
                 fi
                 ;;
             434|459)
                 sku_ver=`cat /sys/devices/platform/soc/aa00000.qcom,vidc1/sku_version` 2> /dev/null
                 setprop vendor.media.target.version 2
-                if [ $sku_ver -eq 1 ]; then
+                if [ "$sku_ver" -eq 1 ]; then
                     setprop vendor.media.target.version 3
                 fi
                 ;;
@@ -359,7 +359,7 @@ case "$target" in
                 # 196609 is decimal for 0x30001 to report version 3.1
                 setprop vendor.opengles.version 196609
                 sku_ver=`cat /sys/devices/platform/soc/5a00000.qcom,vidc1/sku_version` 2> /dev/null
-                if [ $sku_ver -eq 1 ]; then
+                if [ "$sku_ver" -eq 1 ]; then
                    setprop vendor.media.target.version 3
                 fi
                 ;;
@@ -379,28 +379,28 @@ case "$target" in
     "sdm710" | "msmpeafowl")
         case "$soc_hwplatform" in
             *)
-                if [ $fb_width -le 1600 ]; then
+                if [ "$fb_width" -le 1600 ]; then
                     setprop vendor.display.lcd_density 560
                 else
                     setprop vendor.display.lcd_density 640
                 fi
 
                 sku_ver=`cat /sys/devices/platform/soc/aa00000.qcom,vidc1/sku_version` 2> /dev/null
-                if [ $sku_ver -eq 1 ]; then
+                if [ "$sku_ver" -eq 1 ]; then
                     setprop vendor.media.target.version 1
                 fi
                 ;;
         esac
         ;;
     "msm8953")
-        cap_ver = 1
+        cap_ver=1
                 if [ -e "/sys/devices/platform/soc/1d00000.qcom,vidc/capability_version" ]; then
                     cap_ver=`cat /sys/devices/platform/soc/1d00000.qcom,vidc/capability_version` 2> /dev/null
                 else
                     cap_ver=`cat /sys/devices/soc/1d00000.qcom,vidc/capability_version` 2> /dev/null
                 fi
 
-                if [ $cap_ver -eq 1 ]; then
+                if [ "$cap_ver" -eq 1 ]; then
                     setprop vendor.media.target.version 1
                 fi
                 ;;
@@ -409,13 +409,13 @@ case "$target" in
     "sdm660")
         case "$soc_hwplatform" in
             *)
-                if [ $fb_width -le 1600 ]; then
+                if [ "$fb_width" -le 1600 ]; then
                     setprop vendor.display.lcd_density 560
                 else
                     setprop vendor.display.lcd_density 640
                 fi
 
-                if [ $soc_hwid -eq 385 ]; then
+                if [ "$soc_hwid" -eq 385 ]; then
                     setprop vendor.media.target.version 1
                 fi
                 ;;
@@ -431,11 +431,11 @@ case "$target" in
               386|354|353|303)
                  # enable qrtr-ns service for kernel 4.14 or above
                  KernelVersionStr=`cat /proc/sys/kernel/osrelease`
-                 KernelVersionS=${KernelVersionStr:2:2}
-                 KernelVersionA=${KernelVersionStr:0:1}
-                 KernelVersionB=${KernelVersionS%.*}
+                 KernelVersionS="${KernelVersionStr:2:2}"
+                 KernelVersionA="${KernelVersionStr:0:1}"
+                 KernelVersionB="${KernelVersionS%.*}"
 
-                 if [ $KernelVersionA -ge 4 ] && [ $KernelVersionB -ge 14 ]; then
+                 if [ "$KernelVersionA" -ge 4 ] && [ "$KernelVersionB" -ge 14 ]; then
                      setprop init.svc.vendor.qrtrns.enable 1
                  fi
                  ;;
@@ -503,8 +503,8 @@ esac
 
 function set_perms() {
     #Usage set_perms <filename> <ownership> <permission>
-    chown -h $2 $1
-    chmod $3 $1
+    chown -h "$2" "$1"
+    chmod "$3" "$1"
 }
 
 # check for the type of driver FB or DRM
@@ -516,7 +516,7 @@ then
     if [ -f "$file" ]
     then
         setprop vendor.gralloc.disable_ubwc 1
-        cat $file | while read line; do
+        cat "$file" | while read line; do
           case "$line" in
                     *"ubwc"*)
                     setprop vendor.gralloc.enable_fb_ubwc 1
